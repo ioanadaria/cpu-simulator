@@ -59,3 +59,16 @@ step():
 - Cycle 1 is the first instruction; HALT counts as a cycle.
 - run(max_cycles) raises CycleLimitError at the limit.
 - The assembler validates register numbers and CACHE codes; the CPU does not.
+
+## Cache design
+
+- Direct-mapped, 8 lines, 1 word per line (line count is a constructor parameter).
+- Write-through, no write-allocate.
+- word_number = addr // 4; line_index = word_number % 8; tag = word_number // 8.
+- Cache off: reads and writes go straight to Memory; counters unchanged.
+- CACHE 0 / 1 / 2 each invalidate all lines (prevents stale data).
+- One hits and one misses counter for loads and stores; never reset during a run.
+- last_access ("hit" / "miss" / "bypass") lets the CPU report cache status.
+- Memory.check_address(addr) runs before any index maths (rejects negative,
+  misaligned, out-of-range).
+- Invariant: results are identical with the cache on or off.
