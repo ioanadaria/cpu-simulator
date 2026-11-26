@@ -11,7 +11,7 @@
 
 | Module | Class / functions | Responsibility |
 | --- | --- | --- |
-| errors.py | AssemblyError, MemoryAccessError, CycleLimitError | Named failure types |
+| errors.py | SimulatorError (base), AssemblyError, MemoryAccessError, CycleLimitError, ExecutionError | Named failure types; main.py catches SimulatorError once |
 | instruction.py | Instruction (dataclass) | op, rd, rs, rt, imm, line_no, text |
 | assembler.py | parse_program, parse_memory_file | Two-pass parse; resolves labels; raises AssemblyError |
 | registers.py | RegisterFile | 8 registers; R0 hardwired to 0 |
