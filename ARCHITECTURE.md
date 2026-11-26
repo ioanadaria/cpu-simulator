@@ -72,3 +72,11 @@ step():
 - Memory.check_address(addr) runs before any index maths (rejects negative,
   misaligned, out-of-range).
 - Invariant: results are identical with the cache on or off.
+
+## Phase 2 decisions
+
+- An invalid register index raises ValueError: it signals a bug in the simulator,
+  because the assembler already rejects bad registers in user programs.
+- RegisterFile and Memory validate indexes and addresses explicitly, so Python's
+  negative-index behaviour can never silently touch the wrong register or word.
+- Memory stores values as given; the CPU wraps to 32 bits before writing.
