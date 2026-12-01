@@ -88,3 +88,13 @@ step():
 - BNE label offset = label_index - (BNE_index + 1); J/JAL label = label_index.
 - The assembler imports wrap32 from cpu.py (for the memory init file).
 - Unreadable files raise AssemblyError, so main.py catches SimulatorError once.
+
+## Phase 4 decisions
+
+- run(max_cycles, on_step) calls on_step(result) after every instruction, so the
+  trace is visible even when the run ends in an error.
+- Handlers return the effect text; step() sets _next_pc = pc + 4 before the handler
+  runs, so branches (Phase 6) can override it.
+- The fetch check requires an aligned PC and an in-range index.
+- Writes to R0 are ignored and reported as "R0 unchanged".
+- Instructions without a handler yet raise ExecutionError ("not supported yet").
