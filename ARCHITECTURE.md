@@ -80,3 +80,11 @@ step():
 - RegisterFile and Memory validate indexes and addresses explicitly, so Python's
   negative-index behaviour can never silently touch the wrong register or word.
 - Memory stores values as given; the CPU wraps to 32 bits before writing.
+
+## Phase 3 decisions
+
+- The assembler is two-pass: pass 1 collects labels, pass 2 resolves them, so
+  forward references work.
+- BNE label offset = label_index - (BNE_index + 1); J/JAL label = label_index.
+- The assembler imports wrap32 from cpu.py (for the memory init file).
+- Unreadable files raise AssemblyError, so main.py catches SimulatorError once.

@@ -32,3 +32,13 @@
 2. One line per executed instruction: cycle, PC, instruction, effect
 3. Final summary: halt reason, registers, non-zero memory, cache hits/misses
 4. Errors: `Error (line N): message`, then exit
+
+## Additions (assembler)
+
+- Labels are case-sensitive, cannot start with a digit, and must be followed
+  (on the same line or a later one) by an instruction.
+- A program with no instructions is an error. Numeric J/JAL/BNE targets are not
+  range-checked at assembly time; the CPU's fetch check catches them.
+- Memory init: addresses and values may be decimal or 0x hex. Values from
+  -2147483648 to 4294967295 are accepted (0xFFFFFFFF is stored as -1); anything
+  larger is an error. An address listed twice is an error.
