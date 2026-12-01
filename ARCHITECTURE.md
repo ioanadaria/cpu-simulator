@@ -98,3 +98,13 @@ step():
 - The fetch check requires an aligned PC and an in-range index.
 - Writes to R0 are ignored and reported as "R0 unchanged".
 - Instructions without a handler yet raise ExecutionError ("not supported yet").
+
+## Phase 5 decisions
+
+- Cache is a pass-through stub with its final interface (read, write, last_access);
+  Phase 7 adds the real cache behind it. CPU creates Cache(Memory()) if none is given.
+- Memory address = Rs + offset, not wrapped to 32 bits, so out-of-range addresses
+  cannot alias to valid ones.
+- MemoryAccessError from LW/SW is re-raised with the line number and instruction text.
+- A failed instruction does not count as a cycle and changes neither PC nor memory.
+- Cache hit/miss text in effects is added in Phase 7.
