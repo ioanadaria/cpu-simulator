@@ -108,3 +108,12 @@ step():
 - MemoryAccessError from LW/SW is re-raised with the line number and instruction text.
 - A failed instruction does not count as a cycle and changes neither PC nor memory.
 - Cache hit/miss text in effects is added in Phase 7.
+
+## Phase 6 decisions
+
+- BNE, J and JAL set _next_pc; inside a handler self.pc is still the old PC.
+- Branch and jump targets are not checked by the handler; the next fetch raises
+  ExecutionError if the PC is outside the program. The jump itself counts as a cycle.
+- JAL stores PC + 4 (a byte address) in R7. The ISA has no return instruction.
+- Loop tests use an inline sum_to_n without its CACHE line; the real file is tested
+  in Phase 7, together with a check that every instruction has a handler.

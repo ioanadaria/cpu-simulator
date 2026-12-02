@@ -40,6 +40,9 @@ class CPU:
             "ADDI": self._addi,
             "LW": self._lw,
             "SW": self._sw,
+            "BNE": self._bne,
+            "J": self._j,
+            "JAL": self._jal,
             "HALT": self._halt,
         }
 
@@ -124,6 +127,21 @@ class CPU:
         value = self.registers.read(i.rt)
         self.cache.write(addr, value)
         return f"mem[{addr}] = {value}"
+
+    def _bne(self, i):
+        if self.registers.read(i.rs) == self.registers.read(i.rt):
+            return "not taken"
+        self._next_pc = (self.pc + 4) + i.imm * 4
+        return f"taken -> PC {self._next_pc}"
+
+    def _j(self, i):
+        self._next_pc = i.imm * 4
+        return f"jump to PC {self._next_pc}"
+
+    def _jal(self, i):
+        link = self._write(7, self.pc + 4)
+        self._next_pc = i.imm * 4
+        return f"{link}, jump to PC {self._next_pc}"
 
     def _halt(self, i):
         self.halted = True
